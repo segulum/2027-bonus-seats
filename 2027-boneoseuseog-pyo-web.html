@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>2027 보너스석 표 (웹)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --ink: #16181d;
+        --ink-2: #4c5261;
+        --ink-3: #8a90a0;
+        --line: #e2e5ea;
+        --line-strong: #c9cedb;
+        --ke: #0a5cc4;
+        --ke-bg: #e8f1fd;
+        --oz: #c8102e;
+        --oz-bg: #fdebec;
+        --head-bg: #eef0f4;
+        --city-bg: #fbfcfd;
+        --unknown: #9a6a00;
+        --unknown-bg: #fdf3d7;
+        --accent: #0a5cc4;
+        --fresh-0: #1a7f37;
+        --fresh-0-bg: #e2f4e5;
+        --fresh-1: #8a6100;
+        --fresh-1-bg: #fdf3d7;
+        --fresh-2: #b3540a;
+        --fresh-2-bg: #fdeede;
+        --fresh-3: #b42318;
+        --fresh-3-bg: #fdebec;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #171a20;
+          --ink: #eef0f4;
+          --ink-2: #b6bcc9;
+          --ink-3: #7d8494;
+          --line: #262b34;
+          --line-strong: #39404d;
+          --ke: #6aa8f0;
+          --ke-bg: #16283f;
+          --oz: #f26d80;
+          --oz-bg: #3a1a20;
+          --head-bg: #1e222b;
+          --city-bg: #1a1e26;
+          --unknown: #e8b93e;
+          --unknown-bg: #2e2712;
+          --accent: #6aa8f0;
+          --fresh-0: #4ac26b;
+          --fresh-0-bg: #12351c;
+          --fresh-1: #e8b93e;
+          --fresh-1-bg: #2e2712;
+          --fresh-2: #f08c4a;
+          --fresh-2-bg: #38220f;
+          --fresh-3: #f26d80;
+          --fresh-3-bg: #3a1a20;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .wrap { max-width: 1440px; margin: 0 auto; padding: 20px 10px 40px; }
+
+      header.top { margin-bottom: 14px; }
+      header.top h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+      }
+      header.top .sub { color: var(--ink-2); font-size: 14px; margin: 0; }
+      .meta-row {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        margin-top: 12px;
+      }
+      .date-chip {
+        display: inline-flex; align-items: center; gap: 6px;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: 5px 12px;
+        font-size: 13px; font-weight: 600; color: var(--ink-2);
+      }
+      .date-chip strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+      .notes {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin: 14px 0 16px;
+      }
+      .notes ul { margin: 0; padding-left: 18px; }
+      .notes li { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; margin: 2px 0; }
+      .notes li strong { color: var(--ink); }
+
+      .legend {
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+        font-size: 12.5px; color: var(--ink-2); margin: 0 2px 10px;
+      }
+      .legend .item { display: inline-flex; align-items: center; gap: 5px; }
+
+      .badge {
+        display: inline-block;
+        font-size: 9.5px; font-weight: 800; letter-spacing: 0.03em;
+        color: #fff; border-radius: 4px; padding: 1px 4px;
+        line-height: 1.5; vertical-align: middle;
+        font-variant-numeric: tabular-nums;
+      }
+      .badge.ke { background: #0a5cc4; }
+      .badge.oz { background: #c8102e; }
+      @media (prefers-color-scheme: dark) {
+        .badge.ke { background: #2f6fc4; }
+        .badge.oz { background: #c23347; }
+      }
+
+      .table-shell {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .scroll { overflow: visible; }
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        table-layout: fixed;
+        font-size: 10.5px;
+      }
+      thead th {
+        position: sticky; top: 0; z-index: 3;
+        background: var(--head-bg);
+        color: var(--ink-2);
+        font-weight: 700; font-size: 10.5px;
+        text-align: center;
+        padding: 5px 3px;
+        border-bottom: 1.5px solid var(--line-strong);
+        white-space: nowrap;
+      }
+      thead th.city-h { text-align: left; z-index: 4; }
+      tbody td {
+        padding: 3px 4px;
+        border-bottom: 1px solid var(--line);
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.3;
+        vertical-align: middle;
+      }
+      tbody tr:last-child td { border-bottom: none; }
+      td.city {
+        background: var(--city-bg);
+        border-right: 1.5px solid var(--line-strong);
+        white-space: normal;
+        vertical-align: top;
+        padding-top: 6px;
+      }
+      td.city .name { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+      td.city .code {
+        font-size: 9.5px; font-weight: 700; color: var(--ink-3);
+        letter-spacing: 0.05em; margin-left: 3px;
+      }
+      td.city .checked {
+        display: block; margin-top: 2px;
+        font-size: 9.5px; color: var(--ink-3); font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .fresh {
+        display: inline-block; margin-top: 3px;
+        font-size: 9px; font-weight: 800; letter-spacing: 0.02em;
+        border-radius: 999px; padding: 1px 6px; line-height: 1.5;
+        font-variant-numeric: tabular-nums; white-space: nowrap;
+      }
+      .fresh.f0 { color: var(--fresh-0); background: var(--fresh-0-bg); }
+      .fresh.f1 { color: var(--fresh-1); background: var(--fresh-1-bg); }
+      .fresh.f2 { color: var(--fresh-2); background: var(--fresh-2-bg); }
+      .fresh.f3 { color: var(--fresh-3); background: var(--fresh-3-bg); }
+      .legend .fresh { margin-top: 0; }
+      td.air { text-align: center; padding-left: 2px; padding-right: 2px; }
+      td.route {
+        color: var(--ink-2); font-weight: 600; font-size: 10.5px;
+      }
+      td.route .arr { color: var(--ink-3); font-weight: 400; margin: 0 1px; }
+      tr.ke-row td.route { background: var(--ke-bg); background: color-mix(in srgb, var(--ke-bg) 45%, transparent); }
+      tr.oz-row td.route { background: var(--oz-bg); background: color-mix(in srgb, var(--oz-bg) 45%, transparent); }
+      td.m { text-align: left; color: var(--ink); }
+      td.m.empty { color: var(--ink-3); text-align: center; }
+      td.m.unknown {
+        color: var(--unknown); background: var(--unknown-bg);
+        text-align: center; font-size: 10px; font-weight: 600;
+      }
+      td.m.notopen {
+        color: var(--ink-3); background: var(--head-bg);
+        text-align: center; font-size: 9.5px; font-weight: 600;
+        overflow-wrap: normal; word-break: keep-all;
+      }
+      tbody tr.city-start td:not(.city) { border-top: 1.5px solid var(--line-strong); }
+      tbody tr.city-start td.city { border-top: 1.5px solid var(--line-strong); }
+      tbody tr:first-child td { border-top: none; }
+
+      footer.foot {
+        margin-top: 14px; font-size: 12.5px; color: var(--ink-3); line-height: 1.6;
+      }
+      @media (max-width: 560px) {
+        .wrap { padding: 14px 4px 32px; }
+        header.top h1 { font-size: 20px; }
+        table { font-size: 8.5px; }
+        thead th { font-size: 8.5px; padding: 4px 1px; }
+        tbody td { padding: 2px 2px; }
+        td.city .name { font-size: 10px; }
+        td.city .code { font-size: 8px; margin-left: 2px; }
+        td.city .checked { font-size: 8px; }
+        .fresh { font-size: 7.5px; padding: 1px 4px; }
+        td.route { font-size: 8.5px; }
+        td.m.unknown { font-size: 8px; }
+        td.m.notopen { font-size: 7.5px; }
+        .badge { font-size: 8px; padding: 1px 3px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>2027 보너스 비즈니스석 자리 표</h1>
+        <p class="sub">인천 출발 · 3명 · 비수기 기준 — 도시별, 항공사별로 가능한 날짜를 한 표에 모았습니다.</p>
+        <div class="meta-row">
+          <span class="date-chip">조회일 <strong>2026-12-03</strong></span>
+          <span class="date-chip">좌석 많은 도시부터 정렬</span>
+        </div>
+      </header>
+
+      <section class="notes" aria-label="안내">
+        <ul>
+          <li><strong>대한항공 가는 편</strong>은 시카고 1월 25–31일 · 2월 2–4일 · 10–24일만 3석 검증했고, 나머지는 1석 이상 있는 날짜입니다. <strong>귀국편(오는 편)은 전부 3석 검증</strong>했습니다.</li>
+          <li><strong>아시아나</strong>는 대한항공 운항편 기준, 3석 가능한 날짜입니다. 필요 마일리지는 <strong>1인 62,500마일</strong>입니다.</li>
+          <li>필요 마일리지(1인): <strong>북미 62,500마일</strong>. 좌석 상황은 수시로 변동될 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <div class="legend" aria-hidden="true">
+        <span class="item"><span class="badge ke">KE</span> 대한항공</span>
+        <span class="item"><span class="badge oz">OZ</span> 아시아나</span>
+        <span class="item">– 자리 없음</span>
+        <span class="item"><b>미확인</b>&nbsp;아직 조회하지 않은 구간</span>
+        <span class="item"><b>예약 미오픈</b>&nbsp;12월은 아직 예약이 열리지 않음</span>
+        <span class="item">조회일 신선도:
+          <span class="fresh f0">7일 이내</span>
+          <span class="fresh f1">8–14일</span>
+          <span class="fresh f2">15–21일</span>
+          <span class="fresh f3">22일 이상</span>
+        </span>
+      </div>
+
+      <div class="table-shell">
+        <div class="scroll">
+          <table id="seats" aria-label="2027 보너스 비즈니스석 가능 날짜 표">
+            <colgroup>
+              <col style="width:7.5%" /><col style="width:3.6%" /><col style="width:9.5%" />
+              <col span="12" style="width:6.62%" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="city-h">도시</th>
+                <th>항공사</th>
+                <th>구간</th>
+                <th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th>
+                <th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="foot">
+        도시 옆 배지는 조회일(2026-12-03)부터 며칠이 지났는지 보여줍니다. 오래될수록 좌석 상황이 달라졌을 수 있으니 색이 바뀌면 다시 확인하세요. 5월·6월·7월은 대부분 구간에서 자리가 확인되지 않았습니다.
+      </footer>
+    </div>
+
+    <script>
+      // 조회 데이터 (2026-12-03) — "" = 자리 없음, "미확인" = 미조회
+      var U = "미확인";
+      var DATA = [
+        { name: "시카고", code: "ORD", rows: [
+          { a: "KE", d: "out", m: ["11,14,19–31","2,3,4,10–28","1–6,8–12,15–20,22–24,30,31","5","","","","","","28,29","25,26,28"] },
+          { a: "KE", d: "in",  m: ["1,4,6,7,11–31","1–6,14–19,21–26,28","1,2,4,6–11,14–18,21–27,29–31","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["14,19–31","2,3,4,10–28","1–6,8–12,15–20,22–24,30,31","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["1,4,6,7,11–31","1–6,14,16–19,21–26,28","1,2,4,6–11,14–18,21–27,29–31","","","","","","","",""] }
+        ]},
+        { name: "로스앤젤레스", code: "LAX", rows: [
+          { a: "KE", d: "out", m: ["7,9,10,11,13,15,17–30","11–14,16–28","1–12,14–27,29,30","7","","","","","","",""] },
+          { a: "KE", d: "in",  m: ["1–8,11–31","1–5,23,24,28","1–14,17,18,19,21","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["13–31","12,14,16,18,19,21–26,28","1–12,14,15,16,18,19,21–26","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["1,3–8,11–31","2,3,4,5,23,24","1–4,6–14,17–19,21","","","","","","",""] }
+        ]},
+        { name: "시애틀", code: "SEA", rows: [
+          { a: "KE", d: "out", m: ["19,20,26–31","1,2,3,10–28","1,4–31","","","","","17,18","","1,3","27,28"] },
+          { a: "KE", d: "in",  m: ["1,4,24,25,28,29,31","1,5,6,7,8,16–19,21–26,28","3–7,9,10,12–17,21–23,25–30","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["28,29,31","1,2,3,10–28","4,5,13,15,17–20,22,29","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["1,4,25,31","1,5,6,7,8,16–19,21–26,28","3–7,9,10,12–17,21–23,25–31","","","","","","",""] }
+        ]},
+        { name: "애틀랜타", code: "ATL", rows: [
+          { a: "KE", d: "out", m: ["24,26","13,17,19,20,22,23,26,27","1–19,21–26,28–31","","","","","9,13,31","1,13","","24,26,27,28"] },
+          { a: "KE", d: "in",  m: ["","","3,4,5,6,8,9,30,31","","","","","","","","23"] },
+          { a: "OZ", d: "out", m: ["","17","1,2,4,6,11–14,16–18,21,22,24–26,28,30","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","3,4,5,6,8,9,30,31","","","","","","","","23"] }
+        ]},
+        { name: "뉴욕", code: "JFK", rows: [
+          { a: "KE", d: "out", m: ["23,26,27,28","1,17","2,25,30","","","","","8","","","28"] },
+          { a: "KE", d: "in",  m: ["8,10–15,17–24,26–31","2,3,7,16,17","29,31","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["8,10–15,17–24,26–31","2,3,7,16,17","29,31","","","","","","","",""] }
+        ]},
+        { name: "샌프란시스코", code: "SFO", rows: [
+          { a: "KE", d: "out", m: ["26,27","18","10","","","","","","","11","26,28"] },
+          { a: "KE", d: "in",  m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["26","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]},
+        { name: "라스베이거스", code: "LAS", rows: [
+          { a: "KE", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "KE", d: "in",  m: ["4,5,6","","","","","","","","","",""] }
+        ]},
+        { name: "댈러스", code: "DFW", rows: [
+          { a: "KE", d: "out", m: ["","","","","","","","","","","28"] },
+          { a: "KE", d: "in",  m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]},
+        { name: "워싱턴", code: "IAD", rows: [
+          { a: "KE", d: "out", m: [U,U,U,U,U,U,U,U,U,U,U] },
+          { a: "KE", d: "in",  m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]},
+        { name: "보스턴", code: "BOS", rows: [
+          { a: "KE", d: "out", m: [U,U,U,U,U,U,U,U,U,U,U] },
+          { a: "KE", d: "in",  m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]},
+        { name: "호놀룰루", code: "HNL", rows: [
+          { a: "KE", d: "out", m: [U,U,U,U,U,U,U,U,U,U,U] },
+          { a: "KE", d: "in",  m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]},
+        { name: "뉴어크", code: "EWR", rows: [
+          { a: "OZ", d: "out", m: ["","","","","","","","","","",""] },
+          { a: "OZ", d: "in",  m: ["","","","","","","","","","",""] }
+        ]}
+      ];
+
+      // 조회일 (2026-12-03) 기준 경과 일수 → 신선도 배지
+      var CHECKED = "2026-12-03";
+      function freshInfo() {
+        var checked = new Date(2026, 11, 3);
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var days = Math.round((today - checked) / 86400000);
+        if (days < 0) days = 0;
+        var cls = days <= 7 ? "f0" : days <= 14 ? "f1" : days <= 21 ? "f2" : "f3";
+        var label = days === 0 ? "오늘 조회" : days + "일 전 조회";
+        return { cls: cls, label: label };
+      }
+
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      var tbody = document.getElementById("tbody");
+      var html = "";
+      var fresh = freshInfo();
+      DATA.forEach(function (city) {
+        city.rows.forEach(function (r, i) {
+          var first = i === 0;
+          html += '<tr class="' + (r.a === "KE" ? "ke-row" : "oz-row") + (first ? " city-start" : "") + '">';
+          if (first) {
+            html += '<td class="city" rowspan="' + city.rows.length + '">'
+              + '<span class="name">' + esc(city.name) + '</span>'
+              + '<span class="code">' + esc(city.code) + '</span>'
+              + '<span class="checked">조회일 ' + CHECKED + '</span>'
+              + '<span class="fresh ' + fresh.cls + '">' + fresh.label + '</span>'
+              + '</td>';
+          }
+          html += '<td class="air"><span class="badge ' + (r.a === "KE" ? "ke" : "oz") + '">' + r.a + '</span></td>';
+          if (r.d === "out") {
+            html += '<td class="route">인천 <span class="arr">→</span> ' + esc(city.name) + '</td>';
+          } else {
+            html += '<td class="route">' + esc(city.name) + ' <span class="arr">→</span> 인천</td>';
+          }
+          r.m.forEach(function (c) {
+            if (c === U) html += '<td class="m unknown">미확인</td>';
+            else if (!c) html += '<td class="m empty">–</td>';
+            else html += '<td class="m">' + esc(c) + '</td>';
+          });
+          // 12월은 아직 예약이 열리지 않아 전 구간 '예약 미오픈'
+          html += '<td class="m notopen">예약 미오픈</td>';
+          html += '</tr>';
+        });
+      });
+      tbody.innerHTML = html;
+    </script>
+  </body>
+</html>
